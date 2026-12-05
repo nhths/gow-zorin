@@ -96,6 +96,7 @@ apt install -y --no-install-recommends \
     libvulkan-dev \
     vulkan-tools \
     zip unzip p7zip-full \
+    ffmpeg \
     gnome-software gnome-software-plugin-flatpak \
     sway zorin-os-desktop zorin-appearance 
 
