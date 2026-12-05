@@ -47,6 +47,13 @@ add-apt-repository universe
 apt update
 apt-get install -y zorin-os-keyring
 
+# Репозиторий Mozilla: пакет firefox в Ubuntu — заглушка под snap, а snap в контейнере не работает
+install -d -m 0755 /etc/apt/keyrings
+wget -qO /etc/apt/keyrings/packages.mozilla.org.asc https://packages.mozilla.org/apt/repo-signing-key.gpg
+printf 'deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main\n' > /etc/apt/sources.list.d/mozilla.list
+printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' > /etc/apt/preferences.d/mozilla
+apt update
+
 # Core deps
 apt install -y --no-install-recommends \
     xwayland \
@@ -96,6 +103,7 @@ apt install -y --no-install-recommends \
     libvulkan-dev \
     vulkan-tools \
     zip unzip p7zip-full \
+    firefox \
     gnome-software gnome-software-plugin-flatpak \
     sway zorin-os-desktop zorin-appearance 
 
